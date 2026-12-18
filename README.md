@@ -20,9 +20,9 @@ The signing key is not included in this project or the ZIP. Do not upload your D
 - Uses the 32-character activation ID, rather than a Minecraft username.
 - Includes copy/save controls, setup instructions, error handling and FAQ.
 - Fails closed if the signing key does not match the client.
-- Contains no card/UPI gateway, pricing, customer account system or payment collection.
+- Cashfree checkout is configured for a one-time ₹499 payment. Orders are verified server-side before a license is issued. No recurring subscription or card storage is included.
 
-The shared code is reusable. Anyone who knows it can request keys for multiple IDs and generate a later expiry again. There is no purchase ledger, one-time redemption, durable rate limiter or refund/revocation system. Rotating KARAN_PURCHASE_CODE stops use of the old code but does not invalidate already-issued offline licenses. For a paid checkout later, issue keys only after server-side verification of a completed payment and store redemption/payment records.
+The shared code is reusable. Anyone who knows it can request keys for multiple IDs and generate a later expiry again. There is no purchase ledger, one-time redemption, durable rate limiter or refund/revocation system for the shared purchase code. Paid orders are bound to an activation ID and a browser-held claim secret. The license expiry is fixed from the Cashfree order creation time, so rechecking a paid order cannot extend the license. Rotating KARAN_PURCHASE_CODE stops use of the old code but does not invalidate already-issued offline licenses. For a paid checkout later, issue keys only after server-side verification of a completed payment and store redemption/payment records.
 
 Vercel's request logs and platform protections still apply. Application responses do not include private signing material and license responses use Cache-Control no-store. The application does not write request fields into a database or console.
 
@@ -45,3 +45,16 @@ The site is an original Karan design with a product, features, guide and FAQ str
 
 ## Verification for this handoff
 Server-side signing and input/error tests passed. A local browser generated and displayed a 30-day key. The embedded browser blocked clipboard access and the manual-copy fallback appeared. Desktop layout was inspected. Vercel deployment and real payment processing were not performed. The download is Karan 2.1.7, which adds three information HUDs. Minecraft was not launched, and the reported Mace gameplay failures and server rejection remain unresolved.
+
+
+## Cashfree payments
+
+Configure CASHFREE_CLIENT_ID and CASHFREE_CLIENT_SECRET in Vercel project Environment Variables using your Cashfree merchant account credentials. Set CASHFREE_ENV to sandbox while testing with Cashfree sandbox credentials. Switch to production only after your Cashfree account and domain are approved and you have tested checkout in sandbox. Redeploy after any variable change. Do not put these values into GitHub.
+
+The checkout creates a ₹499 INR order through Cashfree. Cashfree collects the payment. On return, this site calls Cashfree's Get Order API from the server. Only a PAID order for ₹499 INR, the original activation ID and the browser's claim secret receives a license. The license expires 30 days after the order was created. The browser retains the claim secret in sessionStorage until the key is delivered. If that browser session is lost after payment, use the Cashfree order ID to resolve the customer manually. The site does not have an automated recovery or refund workflow.
+
+The existing purchase-code redemption remains available. It requires KARAN_PURCHASE_CODE and the existing issuer private key. Anyone who knows that shared code can issue keys repeatedly, so rotate or disable it when broad distribution is no longer intended.
+
+Cashfree integration API and checkout references
+https://www.cashfree.com/devstudio/preview/pg/web/checkout
+https://www.postman.com/cashfreedevelopers/cashfree-apis-v2025-01-01/request/39jbmjg/get-order
