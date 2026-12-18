@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#100f18">
+<meta name="description" content="Get Karan Client for Minecraft 26.2. Redeem your purchase code for a 30-day license, download the client, and follow the activation guide.">
+<title>Karan Client — Make it yours.</title>
+<link rel="icon" href="/icon.svg"><link rel="stylesheet" href="/style.css">
+<script src="/app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><a class="brand" href="#" aria-label="Karan home"><span class="mark">K</span>KARAN<span class="brand-small">CLIENT</span></a><nav aria-label="Main navigation"><a href="#features">Features</a><a href="#guide">Setup guide</a><a href="#faq">FAQ</a><a class="nav-cta" href="#license">Get access <span aria-hidden="true">↗</span></a></nav></header>
+<main id="main">
+<section class="hero wrap">
+<div class="hero-copy"><p class="release"><span></span>2.1.7 is ready for your next session</p>
+<h1>Your client.<br>Your <em>control.</em></h1>
+<p class="intro">A dedicated setup for the way you play. Save your configs, set your keybinds, and keep your modules within reach.</p>
+<div class="hero-actions"><a class="primary" href="#license">Get 30-day access <span aria-hidden="true">↗</span></a><a class="text-link" href="#guide">See how it works</a></div>
+<div class="compat"><span>Minecraft <b>26.2</b></span><span>Fabric <b>0.20.1+</b></span><span>Java <b>25</b></span></div>
+</div>
+<div class="showcase" aria-label="Illustrated preview of Karan features">
+<div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+<div class="preview"><div class="preview-top"><b><span class="mini-mark">K</span> Karan</b><span>Interface preview</span></div>
+<div class="preview-content"><div class="preview-nav"><strong>Modules</strong><span>Sword</span><span>Mace</span><span>Configs</span><span>Keybinds</span></div><div class="preview-main"><p class="preview-search">⌕ &nbsp; Find your next adjustment</p><h3>Your setup, at a glance.</h3><div class="mock-row"><div><b>Jump reset</b><small>Timing that you control</small></div><span class="mock-toggle"></span></div><div class="mock-row"><div><b>Sprint assist</b><small>Keep moving forward</small></div><span class="mock-toggle active"></span></div><div class="mock-row"><div><b>Low health</b><small>A little heads-up</small></div><span class="mock-toggle active"></span></div></div></div><div class="preview-footer"><span>Personal configs</span><kbd>Right Shift</kbd></div></div>
+<div class="floating-note"><span>↗</span><div><strong>One setup. Yours.</strong><small>Profiles · Keybinds · Per-module settings</small></div></div>
+</div>
+</section>
+<section id="features" class="features wrap">
+<div class="section-heading"><p class="eyebrow">Built around your setup</p><h2>Less digging.<br>More fine-tuning.</h2></div>
+<div class="feature-list"><article><span class="feature-symbol">⌘</span><div><h3>Keys that feel familiar</h3><p>Change the menu shortcut and module binds. F12 gives you a quick way to disable every module.</p></div></article><article><span class="feature-symbol">▤</span><div><h3>A config for each session</h3><p>Save named profiles, switch between them, and export your settings when you need them elsewhere.</p></div></article><article><span class="feature-symbol">✧</span><div><h3>A dedicated Mace category</h3><p>Diagonal Pearl Catch, Auto Mace, Spear DTap, and Pearl Wind Charge, each with its own settings.</p></div></article></div>
+</section>
+<section id="license" class="access-section">
+<div class="wrap access-grid"><div class="access-copy"><p class="eyebrow">Get your license</p><h2>Make room<br>for your next<br><em>30 days.</em></h2><p>Already have a purchase code? Redeem it here to generate a license for your Minecraft profile.</p><ul><li>30 days from the moment your key is generated</li><li>One Minecraft activation ID per key</li><li>Instant key delivery on this page</li></ul><p class="payment-note">Access is currently available by purchase code. Online payments are coming later.</p></div>
+<div class="redeem-card"><div class="plan"><div><span>Karan Client</span><h3>30-day license</h3></div><span class="pill">Code access</span></div>
+<form id="redeem-form">
+<label for="purchase-code">Purchase code</label><div class="password-field"><input id="purchase-code" name="code" type="password" maxlength="128" autocomplete="off" required placeholder="Enter the code from your seller"><button id="show-code" type="button" aria-label="Show purchase code" aria-pressed="false">Show</button></div>
+<label for="activation-id">Minecraft activation ID</label><input id="activation-id" name="activationId" type="text" minlength="32" maxlength="32" pattern="[a-fA-F0-9]{32}" autocomplete="off" spellcheck="false" required placeholder="Paste your 32-character activation ID" aria-describedby="id-help"><p class="field-help" id="id-help">Open Karan in Minecraft → Copy ID. Use that ID here, rather than your username.</p>
+<button class="primary full" id="redeem-button" type="submit">Generate my license <span aria-hidden="true">↗</span></button>
+<p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+</form>
+<div id="license-result" hidden><div class="success-heading">Your license is ready.</div><p id="expiry"></p><label for="license-key">Save your license key</label><textarea id="license-key" readonly rows="4" spellcheck="false"></textarea><div class="result-actions"><button class="primary" id="copy-key">Copy key</button><button class="secondary" id="download-key">Save .txt</button></div><p class="field-help">In Karan, select <strong>Paste &amp; activate</strong>. Keep the key private.</p></div>
+<p class="privacy-note">We use your activation ID to sign the key. Your Minecraft password is never required.</p>
+</div></div>
+</section>
+<section id="guide" class="wrap guide"><div class="guide-heading"><p class="eyebrow">From download to in-game</p><h2>Up and running<br>in four steps.</h2><a href="/downloads/Karan-Client-2.1.7-26.2.jar" class="primary" download>Download Karan 2.1.7 ↓</a><a class="checksum" href="/downloads/SHA256SUMS.txt">View download checksum</a></div><ol class="steps"><li><h3>Prepare Minecraft</h3><p>Use Minecraft Java Edition 26.2 with Java 25 and Fabric Loader 0.20.1 or newer. Choose the matching Fabric installation in your launcher.</p></li><li><h3>Add the client</h3><p>Close Minecraft. Place the downloaded JAR in your instance’s <code>mods</code> folder. Remove an older Karan JAR from that folder before adding this one.</p></li><li><h3>Copy your activation ID</h3><p>Start Minecraft and press <kbd>Right Shift</kbd>, or your custom menu key. Click <strong>Copy ID</strong> in Karan’s activation screen. Paste it into the form above with your purchase code.</p></li><li><h3>Activate and make it yours</h3><p>Copy the generated key. Return to Karan and click <strong>Paste &amp; activate</strong>. Set keybinds in Settings, save a config, and enable the modules you want to use.</p></li></ol></section>
+<section id="faq" class="wrap faq"><div><p class="eyebrow">A few things to know</p><h2>Before you<br>jump in.</h2></div><div class="faq-items">
+<details open><summary>Where do I get a purchase code?</summary><p>Request it from the person who supplied your Karan client. This page redeems an existing code. There is currently no card or UPI checkout.</p></details>
+<details><summary>Why does my activation ID get rejected?</summary><p>The activation ID is a 32-character hexadecimal value copied from Karan’s activation screen. A Minecraft username, email address, or UUID with hyphens will not work.</p></details>
+<details><summary>When does the license expire?</summary><p>Your 30 days begin when the key is generated. The delivery screen shows the expiry in your local time. Karan checks the expiry when you use the client.</p></details>
+<details><summary>Can I use the key on another profile?</summary><p>Each key is signed for one activation ID. Switching to a different Minecraft profile can change that ID and require a matching key.</p></details>
+<details><summary>The key did not activate. What should I check?</summary><p>Copy the entire key without extra text. Check that you are using the same Minecraft profile, your computer’s date and time are correct, and the license has not expired. A shorter replacement key is rejected if a longer license is already installed.</p></details>
+<details><summary>Does Stream Privacy hide Karan from a recording?</summary><p>It masks personal details in Karan’s interface and suppresses Karan notifications. It does not make the client menu invisible to screen capture.</p></details>
+<details><summary>Are all Mace actions tested in-game?</summary><p>The 2.1.7 release passed compilation and timing/configuration checks. Its latest gameplay changes still require in-game testing. Module behavior can vary with timing, target state, and server rules.</p></details>
+<details><summary>What happens to the information I enter?</summary><p>The activation ID and purchase code are sent to this site’s server to validate the request and sign your key. The application does not store them in a database. The hosting provider may retain operational request logs. Keys are shown here and can be saved by you.</p></details>
+</div></section>
+</main>
+<footer class="wrap"><a class="brand" href="#"><span class="mark">K</span>KARAN</a><p>Built for your setup.</p><span>Independent project. Not affiliated with Mojang or Microsoft.</span></footer>
+</body></html>
